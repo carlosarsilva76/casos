@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E2A2C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casos">
+<title>Casos Clínicos · Dentalsaúde</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E2A2C; --night2:#173E41; --main:#1F7A75; --main-d:#17605C; --soft:#E6F2F0;
+  --accent:#49B3A7; --ink:#18272A; --mut:#5E7073; --line:#DCE5E4; --bg:#F4F7F6; --card:#fff;
+  --red:#C2412D; --red-bg:#FBEAE6; --amber:#A86B12; --amber-bg:#FBF1DE; --ok:#2F855A; --ok-bg:#E3F3EA;
+  --r:14px; --sh:0 1px 2px rgba(14,42,44,.06),0 4px 14px rgba(14,42,44,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+
+#authgate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 20% 0%,var(--night2),var(--night));z-index:50}
+.agbox{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.agbox h1{font-size:26px;margin-bottom:4px}
+.agbox p{color:var(--mut);margin:0 0 18px}
+.agerr{color:var(--red);min-height:20px;font-size:14px;margin-top:8px}
+
+header.top{position:sticky;top:0;z-index:10;background:var(--night);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 0}
+.toprow{display:flex;align-items:center;gap:10px}
+.toprow h1{font-size:21px;flex:1}
+.toprow h1 small{display:block;font:500 12px Outfit;color:#9CC9C3;letter-spacing:.04em;text-transform:uppercase}
+.iconbtn{background:rgba(255,255,255,.1);border:0;color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:19px;height:19px}
+nav.tabs{display:flex;gap:4px;margin-top:12px}
+nav.tabs button{flex:1;background:none;border:0;color:#9CC9C3;padding:10px 4px 12px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer;position:relative}
+nav.tabs button.on{color:#fff;border-color:var(--accent)}
+nav.tabs .badge{display:inline-block;min-width:19px;height:19px;line-height:19px;border-radius:99px;background:var(--red);color:#fff;font-size:11.5px;margin-left:5px;padding:0 5px}
+
+main{padding:14px 14px 110px}
+.search{margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--mut)}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+.chip .n{opacity:.7;margin-left:4px}
+
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=search],select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;outline:none;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(73,179,167,.18)}
+textarea{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.p{background:var(--main);color:#fff}.btn.p:active{background:var(--main-d)}
+.btn.s{background:var(--soft);color:var(--main-d)}
+.btn.g{background:#fff;border:1px solid var(--line)}
+.btn.d{background:var(--red-bg);color:var(--red)}
+.btn.w{width:100%}
+.btn.sm{padding:6px 11px;font-size:13.5px}
+.btn:disabled{opacity:.55}
+.btn svg{width:17px;height:17px}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:10px}
+.caso{display:flex;gap:12px;cursor:pointer;align-items:flex-start}
+.av{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--main-d);display:grid;place-items:center;font-weight:700;font-size:14px}
+.caso .b{flex:1;min-width:0}
+.caso .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caso .m{font-size:13px;color:var(--mut);margin-top:1px}
+.caso .nx{font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--main-d);white-space:nowrap}
+.pill.red{background:var(--red-bg);color:var(--red)}.pill.amber{background:var(--amber-bg);color:var(--amber)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.grey{background:#EEF1F1;color:var(--mut)}
+.bar{height:5px;background:#EAF0EF;border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.empty b{display:block;color:var(--ink);font-family:Fraunces;font-size:18px;margin-bottom:4px}
+.sec{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:20px 2px 8px;display:flex;align-items:center;gap:8px;min-height:30px}
+.sec .sp{flex:1}
+.sec .btn{text-transform:none;letter-spacing:0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}
+.kv span:first-child{color:var(--mut)}
+.kv b{font-weight:600}
+
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);right:max(16px,calc(50vw - 264px));background:var(--main);color:#fff;border:0;border-radius:18px;height:56px;padding:0 20px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(31,122,117,.4);cursor:pointer;z-index:9}
+.fab svg{width:20px;height:20px}
+
+.screen{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen .wrap{min-height:100%}
+.shead{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 12px 12px;display:flex;align-items:center;gap:10px}
+.shead h2{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{background:var(--night);color:#fff;padding:2px 16px 18px;margin-bottom:6px}
+.hero .meta{color:#B7D6D2;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.hero .desc{margin-top:10px;color:#E3EFEE;white-space:pre-wrap}
+.hero .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hero .acts .btn{background:rgba(255,255,255,.12);color:#fff;padding:9px 12px;font-size:14px}
+.pipe{display:flex;gap:4px;margin-top:14px}
+.pipe button{flex:1;border:0;border-radius:9px;padding:8px 2px;font-size:12px;font-weight:600;background:rgba(255,255,255,.08);color:#9CC9C3;cursor:pointer}
+.pipe button.past{background:rgba(73,179,167,.25);color:#D6EEEA}
+.pipe button.on{background:var(--accent);color:var(--night)}
+.pipe button:disabled{cursor:default}
+.nextbox{display:flex;gap:10px;align-items:flex-start}
+.nextbox>svg{flex:none;width:20px;height:20px;color:var(--main);margin-top:2px}
+.lbl{font-size:12.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+
+.etapa,.prest,.doc{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.etapa:first-child,.prest:first-child,.doc:first-child{border-top:0;padding-top:2px}
+.tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #BFD2CF;background:#fff;display:grid;place-items:center;cursor:pointer;margin-top:1px;color:#fff}
+.tick.on{background:var(--main);border-color:var(--main)}
+.tick svg{width:15px;height:15px}
+.etapa .b,.prest .b,.doc .b{flex:1;min-width:0}
+.etapa.done .t{color:var(--mut);text-decoration:line-through}
+.m{font-size:12.5px;color:var(--mut)}
+.ed{background:none;border:0;color:var(--mut);cursor:pointer;padding:2px;flex:none}
+.ed svg{width:17px;height:17px}
+.prest .v{font-weight:600;white-space:nowrap}
+.prest.done .v,.prest.done .t{color:var(--mut)}
+
+.dcat{padding:11px 0;border-top:1px solid var(--line)}
+.dcat:first-child{border-top:0;padding-top:0}
+.dcat .h{display:flex;align-items:center;gap:10px}
+.dcat .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#EEF1F1;color:var(--mut)}
+.dcat.has .ic{background:var(--soft);color:var(--main)}
+.dcat .ic svg{width:18px;height:18px}
+.dcat .h .b{flex:1}
+.dcat .h .t{font-weight:600}
+.addb{flex:none;background:var(--soft);color:var(--main-d);border:0;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer;font-weight:600}
+.files{margin:6px 0 0 44px}
+.file{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border-radius:10px;margin-top:5px;cursor:pointer}
+.file .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.file .x{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.file .ext{font-size:10.5px;font-weight:700;background:var(--main);color:#fff;border-radius:5px;padding:1px 5px;text-transform:uppercase}
+
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 0 44px}
+.gal .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#DDE7E6;cursor:pointer}
+.gal .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+.reg{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.reg:first-child{border-top:0;padding-top:2px}
+.reg .av{width:34px;height:34px;font-size:12.5px;border-radius:10px}
+.reg .b{flex:1;min-width:0}
+.reg .h{font-size:12.5px;color:var(--mut)}
+.reg .h b{color:var(--ink);font-weight:600}
+.reg .x{white-space:pre-wrap;margin-top:2px}
+.reg .del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12.5px;padding:0;margin-top:3px}
+
+.who{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.who:first-child{border-top:0}
+.who .b{flex:1}
+.sw{width:44px;height:26px;border-radius:99px;background:#CFDCDA;position:relative;border:0;cursor:pointer;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--main)}.sw.on::after{left:21px}
+
+.tpl{display:flex;align-items:center;gap:8px;padding:5px 0}
+.tpl input{min-height:40px!important;padding:8px 10px!important}
+.tpl button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:20px;line-height:1;padding:4px}
+
+.sheetbg{position:fixed;inset:0;background:rgba(10,25,27,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:90vh;overflow-y:auto}
+.sheet h3{font-size:19px;margin-bottom:4px}
+.sheet .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.sheet .acts .btn{flex:1}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+.opt.on{border-color:var(--main);background:var(--soft)}
+.opt small{color:var(--mut);display:block}
+
+#lightbox{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column}
+#lightbox .lbtop{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;color:#fff}
+#lightbox .lbtop div{flex:1;font-size:13.5px;opacity:.85}
+#lightbox .lbimg{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+#lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+#lightbox .nav.l{left:10px}#lightbox .nav.r{right:10px}
+#lightbox .lbcap{color:#ddd;padding:10px 16px calc(env(safe-area-inset-bottom) + 14px);font-size:14px;white-space:pre-wrap}
+
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="authgate" style="display:flex">
+  <div class="agbox">
+    <h1>Casos Clínicos</h1>
+    <p>Dentalsaúde · acesso reservado a médicos</p>
+    <label class="f" for="agEmail">Email</label>
+    <input type="email" id="agEmail" autocomplete="username">
+    <label class="f" for="agPw">Palavra-passe</label>
+    <input type="password" id="agPw" autocomplete="current-password">
+    <div class="agerr" id="agErr"></div>
+    <button class="btn p w" id="agBtn" onclick="doLogin()" style="margin-top:6px">Entrar</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <h1><small id="whoami">—</small>Casos Clínicos</h1>
+      <button class="iconbtn" onclick="loadAll(true)" title="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+      <button class="iconbtn" onclick="signOut()" title="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+    <nav class="tabs">
+      <button data-v="casos" class="on" onclick="setView('casos')">Casos</button>
+      <button data-v="avisos" onclick="setView('avisos')">Avisos<span class="badge hidden" id="nAvisos"></span></button>
+      <button data-v="equipa" id="tabEquipa" class="hidden" onclick="setView('equipa')">Definições</button>
+    </nav>
+  </header>
+  <main>
+    <section id="vCasos">
+      <div class="search"><input type="search" id="q" placeholder="Procurar por ID SMD, nome ou tratamento…" oninput="renderCasos()"></div>
+      <div class="chips" id="chipsEstado"></div>
+      <div class="chips" id="chipsDono"></div>
+      <div id="listaCasos"></div>
+    </section>
+    <section id="vAvisos" class="hidden"><div id="listaAvisos"></div></section>
+    <section id="vEquipa" class="hidden"><div id="listaEquipa"></div></section>
+  </main>
+  <button class="fab" id="fab" onclick="openForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo caso</button>
+</div>
+</div>
+
+<div id="scrCaso" class="screen hidden"></div>
+<div id="scrForm" class="screen hidden"></div>
+<div id="sheet" class="sheetbg hidden" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetBody"></div></div>
+<div id="lightbox" class="hidden">
+  <div class="lbtop"><button class="iconbtn" onclick="closeLB()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div id="lbInfo"></div><button class="iconbtn" id="lbDel" onclick="delDocLB()" title="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
+  <div class="lbimg"><img id="lbImg" alt=""><button class="nav l" onclick="stepLB(-1)">‹</button><button class="nav r" onclick="stepLB(1)">›</button></div>
+  <div class="lbcap" id="lbCap"></div>
+</div>
+<input type="file" id="fileIn" multiple class="hidden">
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const CONFIG = {
+  SUPABASE_URL:'https://dcoeclhvtpwefdvbhfzh.supabase.co',
+  SUPABASE_ANON_KEY:'sb_publishable_ZgXN6auHfUS8JOJlMlX4VQ_W-qo0qes',
+  BUCKET:'casos',
+  AVISO_PAG_DIAS:7,      // na app: pagamentos aparecem nos avisos X dias antes
+  AVISO_CTL_DIAS:21      // na app: controlos por marcar aparecem X dias antes
+};
+const sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+
+const CLINICAS={paredes:'Paredes',povoa:'Póvoa de Lanhoso',ambas:'Ambas as clínicas'};
+const ESTADOS={
+  estudo:{l:'Estudo',c:'',d:'A preparar o estudo inicial e o plano'},
+  proposta:{l:'Proposta',c:'amber',d:'Proposta apresentada, à espera de resposta'},
+  tratamento:{l:'Em tratamento',c:'ok',d:'Aceite pelo doente, tratamento a decorrer'},
+  concluido:{l:'Concluído',c:'grey',d:'Tratamento terminado — fica em controlo periódico'},
+  recusado:{l:'Recusado',c:'grey',d:'O doente não aceitou a proposta'},
+  pausa:{l:'Em pausa',c:'grey',d:'Parado por agora'}
+};
+const PIPE=['estudo','proposta','tratamento','concluido'];
+const DOCCAT={
+  estudo:{l:'Estudo inicial',d:'Fotos, modelos, exames, diagnóstico'},
+  plano:{l:'Plano de tratamento',d:'Plano clínico detalhado'},
+  proposta:{l:'Proposta de tratamento',d:'Orçamento / proposta entregue ao doente'},
+  apresentacao:{l:'Apresentação do plano',d:'Keynote, PowerPoint ou PDF'},
+  pagamento:{l:'Plano de pagamento',d:'Proposta de pagamento entregue'},
+  aceite:{l:'Aceite assinado',d:'Consentimento / aceitação do doente'},
+  rx:{l:'RX / CBCT',d:'Radiografias e tomografias'},
+  foto:{l:'Fotos do tratamento',d:'Antes, durante e depois'},
+  outro:{l:'Outros documentos',d:''}
+};
+const IC_DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
+const IC_PRES='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21l4-5 4 5M7 12l3-3 3 2 4-4"/></svg>';
+const IC_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+const IC_SIGN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const IC_EUR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10"/></svg>';
+const DOCIC={estudo:IC_DOC,plano:IC_DOC,proposta:IC_DOC,apresentacao:IC_PRES,pagamento:IC_EUR,aceite:IC_SIGN,rx:IC_CAM,foto:IC_CAM,outro:IC_DOC};
+
+const PLANOS={
+  'Implantologia':[['Consulta e planeamento',0],['CBCT / RX',7],['Cirurgia de implante',14],['Controlo pós-operatório',10],['Osteointegração (reavaliação)',80],['Impressão / moldagem',7],['Prótese definitiva',21]],
+  'Reabilitação oral':[['Consulta e planeamento',0],['Fotos e modelos de estudo',7],['Enceramento / mock-up',14],['Preparações',14],['Provisórios',0],['Impressão definitiva',21],['Cimentação final',21]],
+  'Ortodontia':[['Estudo ortodôntico',0],['Apresentação do plano',14],['Colocação do aparelho',14],['Controlo',30],['Controlo',30],['Remoção e contenção',300]],
+  'Periodontologia':[['Avaliação periodontal',0],['Destartarização / RAR',7],['Reavaliação',42],['Cirurgia periodontal (se necessário)',14]],
+  'Endodontia':[['Diagnóstico',0],['Tratamento endodôntico',7],['Restauração definitiva',14]],
+  'Estética':[['Consulta e fotos',0],['Mock-up',14],['Branqueamento / preparações',14],['Facetas / restaurações',21]],
+  'Cirurgia':[['Consulta e exames',0],['Cirurgia',14],['Remoção de pontos',10]],
+  'Outro':[['Consulta',0]]
+};
+const CONTROLO_TIPO={'Implantologia':6,'Reabilitação oral':6,'Ortodontia':6,'Periodontologia':3,'Endodontia':12,'Estética':6,'Cirurgia':6,'Outro':6};
+const TIPOS=Object.keys(PLANOS);
+
+let ME=null,MEDICOS=[],CASOS=[],ETAPAS=[],PAGS=[],PARTILHAS=[],CFG=null;
+let VIEW='casos',FDONO='todos',FESTADO='abertos';
+let CUR=null,DOCS=[],NOTAS=[],URLS={},LB={list:[],i:0},UP_CAT='estudo';
+
+// ---------- utilitários ----------
+const $=id=>document.getElementById(id);
+const esc=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);}
+function hoje(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function isoLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const HOJE=()=>isoLocal(new Date());
+function addDias(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return isoLocal(d);}
+function addMeses(iso,n){const d=new Date(iso+'T00:00:00'),dia=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const ult=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(dia,ult));return isoLocal(d);}
+function fmt(iso){if(!iso)return'';const[a,m,d]=iso.slice(0,10).split('-');return`${d}/${m}/${a}`;}
+function fmtDT(ts){const d=new Date(ts);return d.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});}
+function dias(iso){if(!iso)return null;return Math.round((new Date(iso+'T00:00:00')-hoje())/86400000);}
+function quando(iso){const n=dias(iso);if(n==null)return'';if(n===0)return'hoje';if(n===1)return'amanhã';if(n===-1)return'ontem';if(n<0)return`há ${-n} dias`;if(n<7)return`em ${n} dias`;return fmt(iso);}
+function pertoPill(iso){const n=dias(iso);return n!=null&&n<=30?datePill(iso):'';}
+function datePill(iso,cinza){const n=dias(iso);if(n==null)return'';const c=cinza?'grey':(n<0?'red':(n<=7?'amber':''));return`<span class="pill ${c}">${esc(quando(iso))}</span>`;}
+const eur=v=>v==null||v===''?'—':Number(v).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const kb=n=>n==null?'':n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function med(id){return MEDICOS.find(m=>m.user_id===id);}
+function nomeMed(id){const m=med(id);return m?m.nome:'—';}
+function ini(n){return (n||'?').split(/\s+/).filter(Boolean).map(p=>p[0]).slice(0,2).join('').toUpperCase();}
+function avCaso(c){return c.nome?ini(c.nome):esc(String(c.processo).slice(-4));}
+function doente(c){return `ID ${esc(c.processo)}${c.nome?' · '+esc(c.nome):''}`;}
+function etapasDe(id){return ETAPAS.filter(e=>e.caso_id===id).sort((a,b)=>a.ordem-b.ordem);}
+function pagsDe(id){return PAGS.filter(p=>p.caso_id===id).sort((a,b)=>a.vencimento.localeCompare(b.vencimento)||a.ordem-b.ordem);}
+function progresso(id){const e=etapasDe(id);if(!e.length)return null;return Math.round(100*e.filter(x=>x.feita_em).length/e.length);}
+function proxEtapa(id){return etapasDe(id).find(e=>!e.feita_em)||null;}
+function podeEditar(c){return ME.admin||c.medico_id===ME.user_id;}
+function partilhadoComigo(c){return PARTILHAS.some(p=>p.caso_id===c.id&&p.medico_id===ME.user_id);}
+function aberto(c){return ['estudo','proposta','tratamento'].includes(c.estado);}
+function fail(e,txt){console.error(e);toast(txt||'Não foi possível gravar. Tente de novo.');}
+function isImg(d){return (d.mime||'').startsWith('image/');}
+function ext(n){const m=/\.([a-z0-9]{1,5})$/i.exec(n||'');return m?m[1]:'';}
+const I={
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  eur:IC_EUR
+};
+
+// ---------- entrar / sair ----------
+window.doLogin=async function(){
+  const email=$('agEmail').value.trim(),pw=$('agPw').value;
+  const err=$('agErr');err.textContent='';
+  if(!email||!pw){err.textContent='Preencha o email e a palavra-passe.';return;}
+  const b=$('agBtn');b.disabled=true;b.textContent='A entrar…';
+  const{error}=await sb.auth.signInWithPassword({email,password:pw});
+  b.disabled=false;b.textContent='Entrar';
+  if(error){err.textContent='Email ou palavra-passe incorretos.';return;}
+  $('agPw').value='';enterApp();
+};
+window.signOut=async function(){try{await sb.auth.signOut();}catch(e){}location.reload();};
+function showGate(m){$('app').classList.add('hidden');$('authgate').style.display='flex';$('agErr').textContent=m||'';}
+async function enterApp(){
+  const{data:{user}}=await sb.auth.getUser();
+  if(!user){showGate();return;}
+  const{data,error}=await sb.from('cas_medicos').select('*').eq('user_id',user.id).maybeSingle();
+  if(error||!data||!data.ativo){
+    await sb.auth.signOut();
+    showGate(error?'A app ainda não está instalada na base de dados.':'Esta conta não tem acesso aos casos clínicos. Fale com o Carlos.');
+    return;
+  }
+  ME=data;
+  $('authgate').style.display='none';$('app').classList.remove('hidden');
+  $('whoami').textContent=ME.nome+(ME.admin?' · admin':'');
+  $('tabEquipa').classList.toggle('hidden',!ME.admin);
+  await loadAll();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&$('authgate').style.display==='flex')doLogin();
+  if(e.key==='Escape'){if(!$('lightbox').classList.contains('hidden'))closeLB();else if(!$('sheet').classList.contains('hidden'))closeSheet();}
+});
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showGate();});
+(async()=>{const{data}=await sb.auth.getSession();if(data&&data.session)enterApp();})();
+
+// ---------- carregar ----------
+window.loadAll=async function(manual){
+  if(manual)toast('A atualizar…');
+  const q=[sb.from('cas_medicos').select('*').order('nome'),sb.from('cas_casos').select('*').order('atualizado_em',{ascending:false}),
+    sb.from('cas_etapas').select('*'),sb.from('cas_pagamentos').select('*'),sb.from('cas_partilhas').select('*')];
+  if(ME.admin)q.push(sb.from('cas_config').select('*').eq('id',1).maybeSingle());
+  const r=await Promise.all(q);
+  const err=r.slice(0,5).map(x=>x.error).find(Boolean);
+  if(err){fail(err,'Erro a carregar os casos.');return;}
+  [MEDICOS,CASOS,ETAPAS,PAGS,PARTILHAS]=r.slice(0,5).map(x=>x.data);
+  if(ME.admin){CFG=r[5].data;if(CFG){CONFIG.AVISO_PAG_DIAS=CFG.dias_aviso_pagamento;CONFIG.AVISO_CTL_DIAS=CFG.dias_aviso_controlo;}}
+  render();
+  if(CUR){const n=CASOS.find(x=>x.id===CUR.id);if(n){CUR=n;renderCaso();}else closeCaso();}
+};
+function render(){renderChips();renderCasos();renderAvisos();if(ME.admin)renderEquipa();}
+window.setView=function(v){
+  VIEW=v;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('vCasos').classList.toggle('hidden',v!=='casos');$('vAvisos').classList.toggle('hidden',v!=='avisos');$('vEquipa').classList.toggle('hidden',v!=='equipa');
+  $('fab').classList.toggle('hidden',v==='equipa');window.scrollTo(0,0);
+};
+
+// ---------- lista de casos ----------
+function estadoOk(c){return FESTADO==='todos'||(FESTADO==='abertos'?aberto(c):c.estado===FESTADO);}
+function donoOk(c){
+  if(FDONO==='meus')return c.medico_id===ME.user_id;
+  if(FDONO==='partilhados')return c.medico_id!==ME.user_id&&partilhadoComigo(c);
+  if(FDONO.startsWith('cli:'))return c.clinica===FDONO.slice(4);
+  return true;
+}
+function renderChips(){
+  const n=f=>CASOS.filter(f).length;
+  const est=[['abertos','Em aberto',n(aberto)],['estudo','Estudo',n(c=>c.estado==='estudo')],['proposta','Proposta',n(c=>c.estado==='proposta')],['tratamento','Em tratamento',n(c=>c.estado==='tratamento')],['concluido','Concluídos',n(c=>c.estado==='concluido')],['recusado','Recusados',n(c=>c.estado==='recusado')],['todos','Todos',CASOS.length]];
+  $('chipsEstado').innerHTML=est.map(([k,l,x])=>`<button class="chip ${FESTADO===k?'on':''}" onclick="setF('estado','${k}')">${l}<span class="n">${x}</span></button>`).join('');
+  const base=CASOS.filter(estadoOk);
+  const donos=[['todos','Todos'],['meus','Sou responsável'],['partilhados','Partilhados comigo'],['cli:paredes','Paredes'],['cli:povoa','Póvoa']];
+  $('chipsDono').innerHTML=donos.map(([k,l])=>{const x=base.filter(c=>{const s=FDONO;FDONO=k;const ok=donoOk(c);FDONO=s;return ok;}).length;
+    return (k==='partilhados'&&!x&&FDONO!==k)?'':`<button class="chip ${FDONO===k?'on':''}" onclick="setF('dono','${k}')">${l}<span class="n">${x}</span></button>`;}).join('');
+}
+window.setF=function(k,v){if(k==='dono')FDONO=v;if(k==='estado')FESTADO=v;renderChips();renderCasos();};
+function alertasCaso(c){ // o que está atrasado / a aproximar-se neste caso
+  const a=[];
+  const pa=pagsDe(c.id).filter(p=>!p.pago_em&&dias(p.vencimento)<=CONFIG.AVISO_PAG_DIAS);
+  if(pa.length){const atr=pa.some(p=>dias(p.vencimento)<0);a.push(`<span class="pill ${atr?'red':'amber'}">€ ${atr?'pagamento em atraso':'pagamento '+quando(pa[0].vencimento)}</span>`);}
+  if(c.proximo_controlo&&!c.controlo_marcado&&dias(c.proximo_controlo)<=CONFIG.AVISO_CTL_DIAS)a.push(`<span class="pill ${dias(c.proximo_controlo)<0?'red':'amber'}">controlo por marcar</span>`);
+  return a.join('');
+}
+function cardCaso(c){
+  const pr=progresso(c.id),e=proxEtapa(c.id),est=ESTADOS[c.estado];
+  const nx=c.proximo_passo||(c.estado==='tratamento'&&e&&e.titulo)||'';
+  const dt=c.proximo_passo?c.proxima_data:(e&&e.data_prevista);
+  return`<div class="card caso" onclick="openCaso('${c.id}')">
+    <div class="av">${avCaso(c)}</div>
+    <div class="b">
+      <div class="t">${esc(c.titulo)}</div>
+      <div class="m">${doente(c)} · ${esc(CLINICAS[c.clinica])}${c.medico_id!==ME.user_id?' · '+esc(nomeMed(c.medico_id)):''}</div>
+      <div class="nx"><span class="pill ${est.c}">${est.l}</span>${alertasCaso(c)}${nx?`<span class="m" style="flex-basis:100%">→ ${esc(nx)} ${dt?datePill(dt):''}</span>`:''}</div>
+      ${c.estado==='tratamento'&&pr!=null?`<div class="bar"><i style="width:${pr}%"></i></div>`:''}
+    </div></div>`;
+}
+window.renderCasos=function(){
+  const q=($('q').value||'').trim().toLowerCase();
+  let l=CASOS.filter(c=>estadoOk(c)&&donoOk(c));
+  if(q)l=CASOS.filter(c=>[c.processo,c.nome,c.titulo,c.tipo,nomeMed(c.medico_id)].join(' ').toLowerCase().includes(q));
+  $('listaCasos').innerHTML=(q&&l.length?`<p class="note" style="margin:0 2px 8px">Pesquisa em todos os casos (${l.length})</p>`:'')+(l.length?l.map(cardCaso).join(''):
+    CASOS.length?`<div class="empty"><b>Nenhum caso encontrado</b>Experimente outro filtro ou outra pesquisa.</div>`:
+    `<div class="empty"><b>Ainda não há casos</b>Carregue em «Novo caso» para registar o primeiro.</div>`);
+};
+
+// ---------- avisos ----------
+function calcAvisos(){
+  const pag=[],ctl=[],passos=[];
+  CASOS.forEach(c=>{
+    if(c.estado==='recusado')return;
+    pagsDe(c.id).forEach(p=>{if(!p.pago_em&&dias(p.vencimento)<=CONFIG.AVISO_PAG_DIAS)pag.push({c,p});});
+    if(c.estado!=='pausa'&&c.proximo_controlo&&!c.controlo_marcado&&dias(c.proximo_controlo)<=CONFIG.AVISO_CTL_DIAS)ctl.push(c);
+    if(aberto(c)){
+      if(c.proximo_passo&&c.proxima_data&&dias(c.proxima_data)<=7)passos.push({c,t:c.proximo_passo,d:c.proxima_data});
+      const e=proxEtapa(c.id);
+      if(c.estado==='tratamento'&&e&&e.data_prevista&&dias(e.data_prevista)<=7)passos.push({c,t:e.titulo,d:e.data_prevista});
+    }
+  });
+  pag.sort((a,b)=>a.p.vencimento.localeCompare(b.p.vencimento));ctl.sort((a,b)=>a.proximo_controlo.localeCompare(b.proximo_controlo));passos.sort((a,b)=>a.d.localeCompare(b.d));
+  return{pag,ctl,passos};
+}
+function renderAvisos(){
+  const{pag,ctl,passos}=calcAvisos();
+  const urg=pag.filter(x=>dias(x.p.vencimento)<0).length+ctl.filter(c=>dias(c.proximo_controlo)<0).length+passos.filter(x=>dias(x.d)<0).length;
+  const tot=pag.length+ctl.length+passos.length;
+  const b=$('nAvisos');b.textContent=tot;b.classList.toggle('hidden',!tot);b.style.background=urg?'var(--red)':'var(--amber)';
+  const linha=(c,t,sub,d)=>`<div class="card caso" onclick="openCaso('${c.id}')"><div class="av">${avCaso(c)}</div>
+    <div class="b"><div class="t">${t}</div><div class="m">${sub}</div></div><div>${datePill(d)}</div></div>`;
+  let h='';
+  if(pag.length)h+=`<div class="sec">Pagamentos a vencer e em atraso<span class="sp"></span>${eur(pag.reduce((s,x)=>s+Number(x.p.valor),0))}</div>`+
+    pag.map(({c,p})=>linha(c,`${eur(p.valor)} · ${esc(p.descricao)}`,`${doente(c)} · ${esc(c.titulo)} · ${esc(CLINICAS[c.clinica])}`,p.vencimento)).join('');
+  if(ctl.length)h+=`<div class="sec">Controlos por marcar<span class="sp"></span>${ctl.length}</div>`+
+    ctl.map(c=>linha(c,`Controlo · ${doente(c)}`,`${esc(c.titulo)} · ${esc(CLINICAS[c.clinica])} · de ${c.controlo_meses||'?'} em ${c.controlo_meses||'?'} meses`,c.proximo_controlo)).join('');
+  if(passos.length)h+=`<div class="sec">Próximos passos (7 dias)<span class="sp"></span>${passos.length}</div>`+
+    passos.map(x=>linha(x.c,esc(x.t),`${doente(x.c)} · ${esc(x.c.titulo)}`,x.d)).join('');
+  $('listaAvisos').innerHTML=(h||`<div class="empty"><b>Tudo em dia</b>Sem pagamentos a vencer nem controlos por marcar.</div>`)+
+    `<p class="note" style="text-align:center;margin-top:18px">Os mesmos avisos seguem por email todas as manhãs para si e para a receção de cada clínica.</p>`;
+}
+
+// ---------- detalhe do caso ----------
+window.openCaso=async function(id){
+  CUR=CASOS.find(c=>c.id===id);if(!CUR)return;
+  DOCS=[];NOTAS=[];
+  $('scrCaso').classList.remove('hidden');document.body.style.overflow='hidden';
+  renderCaso();$('scrCaso').scrollTop=0;
+  await loadDetalhe();
+};
+window.closeCaso=function(){CUR=null;$('scrCaso').classList.add('hidden');document.body.style.overflow='';$('scrCaso').innerHTML='';};
+async function loadDetalhe(){
+  const id=CUR.id;
+  const[d,n]=await Promise.all([sb.from('cas_documentos').select('*').eq('caso_id',id).order('criado_em',{ascending:false}),
+    sb.from('cas_notas').select('*').eq('caso_id',id).order('criado_em',{ascending:false})]);
+  if(d.error||n.error){fail(d.error||n.error,'Erro a carregar o caso.');return;}
+  if(!CUR||CUR.id!==id)return;
+  DOCS=d.data;NOTAS=n.data;
+  const falta=DOCS.filter(isImg).map(x=>x.path).filter(p=>!URLS[p]);
+  if(falta.length){const{data:s}=await sb.storage.from(CONFIG.BUCKET).createSignedUrls(falta,3600);(s||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}
+  renderCaso();
+}
+function secDocs(c){
+  return Object.entries(DOCCAT).map(([k,v])=>{
+    const l=DOCS.filter(d=>d.categoria===k);
+    const imgs=l.filter(isImg),outros=l.filter(d=>!isImg(d));
+    return`<div class="dcat ${l.length?'has':''}"><div class="h"><div class="ic">${DOCIC[k]}</div>
+      <div class="b"><div class="t">${v.l}${l.length?` <span class="pill">${l.length}</span>`:''}</div>${!l.length&&v.d?`<div class="m">${v.d}</div>`:''}</div>
+      <button class="addb" onclick="sheetDoc('${k}')" title="Juntar">+</button></div>
+      ${outros.length?`<div class="files">${outros.map(d=>`<div class="file" onclick="abrirDoc('${d.id}')"><span class="ext">${esc(ext(d.nome)||'doc')}</span><span class="n">${esc(d.legenda||d.nome)}</span><span class="x">${fmt(d.criado_em)} · ${kb(d.tamanho)}</span></div>`).join('')}</div>`:''}
+      ${imgs.length?`<div class="gal">${imgs.map(d=>`<div class="ph" onclick="openLB('${d.id}')">${URLS[d.path]?`<img loading="lazy" src="${esc(URLS[d.path])}" alt="">`:''}</div>`).join('')}</div>`:''}
+    </div>`;}).join('');
+}
+function secPag(c,ed){
+  const l=pagsDe(c.id),pago=l.filter(p=>p.pago_em).reduce((s,p)=>s+Number(p.valor),0),tot=l.reduce((s,p)=>s+Number(p.valor),0);
+  return`<div class="card">
+    <div class="kv"><span>Valor do tratamento</span><b>${eur(c.valor_total)}</b></div>
+    ${c.proposta_em?`<div class="kv"><span>Proposta apresentada</span><b>${fmt(c.proposta_em)}</b></div>`:''}
+    <div class="kv"><span>Aceite pelo doente</span><b>${c.aceite_em?fmt(c.aceite_em):'<span class="pill amber">por aceitar</span>'}</b></div>
+    ${l.length?`<div class="kv"><span>Pago</span><b style="color:var(--ok)">${eur(pago)}</b></div><div class="kv"><span>Em falta</span><b>${eur(tot-pago)}</b></div>
+      ${c.valor_total&&Math.abs(tot-Number(c.valor_total))>0.009?`<p class="note" style="color:var(--amber)">As prestações somam ${eur(tot)}, diferente do valor do tratamento.</p>`:''}
+      <div class="bar" style="margin-bottom:6px"><i style="width:${tot?Math.round(100*pago/tot):0}%;background:var(--ok)"></i></div>`:''}
+    ${ed?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s sm" onclick="sheetValores()">${I.edit}Valor e aceite</button><button class="btn s sm" onclick="sheetGerar()">Gerar prestações</button></div>`:''}
+  </div>
+  ${l.length?`<div class="card">${l.map(p=>`<div class="prest ${p.pago_em?'done':''}">
+      <button class="tick ${p.pago_em?'on':''}" ${ed?`onclick="togPago('${p.id}')"`:'disabled'} title="Pago">${p.pago_em?I.check:''}</button>
+      <div class="b"><div class="t">${esc(p.descricao)}</div><div class="m">${p.pago_em?'Pago a '+fmt(p.pago_em):'Vence a '+fmt(p.vencimento)+' '+pertoPill(p.vencimento)}</div></div>
+      <div class="v">${eur(p.valor)}</div>${ed?`<button class="ed" onclick="sheetPrest('${p.id}')">${I.edit}</button>`:''}</div>`).join('')}
+    ${ed?`<button class="btn g sm" style="margin-top:8px" onclick="sheetPrest()">+ Prestação</button>`:''}</div>`:''}`;
+}
+function secControlo(c,ed){
+  if(!c.controlo_meses&&!c.proximo_controlo)return`<div class="card"><p class="note" style="margin:0">Sem controlo periódico definido.</p>${ed?`<button class="btn s sm" style="margin-top:10px" onclick="sheetControlo()">Definir controlo</button>`:''}</div>`;
+  const marc=c.controlo_marcado;
+  return`<div class="card"><div class="nextbox">${I.cal}<div style="flex:1">
+      <div class="lbl">Próximo controlo · de ${c.controlo_meses||'?'} em ${c.controlo_meses||'?'} meses</div>
+      <div style="font-weight:600;margin-top:2px">${c.proximo_controlo?fmt(c.proximo_controlo):'—'} ${c.proximo_controlo&&!marc?pertoPill(c.proximo_controlo):''}</div>
+      <div style="margin-top:4px">${marc?`<span class="pill ok">Marcado para ${fmt(marc)}</span>`:`<span class="pill ${c.proximo_controlo&&dias(c.proximo_controlo)<=CONFIG.AVISO_CTL_DIAS?'red':'grey'}">Consulta por marcar</span>`}</div>
+    </div></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn s sm" onclick="sheetMarcado()">${marc?'Mudar marcação':'Marcado para…'}</button>
+      <button class="btn p sm" onclick="controloFeito()">Controlo feito</button>
+      ${ed?`<button class="btn g sm" onclick="sheetControlo()">${I.edit}Periodicidade</button>`:''}
+    </div></div>`;
+}
+function renderCaso(){
+  const c=CUR,ed=podeEditar(c),est=ESTADOS[c.estado],et=etapasDe(c.id),pr=progresso(c.id);
+  const parts=PARTILHAS.filter(p=>p.caso_id===c.id).map(p=>nomeMed(p.medico_id));
+  const iPipe=PIPE.indexOf(c.estado);
+  const pe=proxEtapa(c.id);
+  const nx=c.proximo_passo||(pe&&pe.titulo);const nd=c.proximo_passo?c.proxima_data:(pe&&pe.data_prevista);
+  $('scrCaso').innerHTML=`<div class="wrap">
+  <div class="shead"><button class="iconbtn" onclick="closeCaso()">${I.back}</button><h2>${doente(c)}</h2></div>
+  <div class="hero">
+    <h2 style="font-size:23px">${esc(c.titulo)}</h2>
+    <div class="meta"><span class="pill ${est.c}">${est.l}</span><span>${esc(c.tipo)}</span><span>${esc(CLINICAS[c.clinica])}</span></div>
+    <div class="meta">Responsável: ${esc(nomeMed(c.medico_id))}${parts.length?' · Partilhado com: '+parts.map(esc).join(', '):''}</div>
+    ${c.descricao?`<div class="desc">${esc(c.descricao)}</div>`:''}
+    ${iPipe>=0||ed?`<div class="pipe">${PIPE.map((k,i)=>`<button class="${k===c.estado?'on':(iPipe>i?'past':'')}" ${ed?`onclick="setEstado('${k}')"`:'disabled'}>${ESTADOS[k].l}</button>`).join('')}</div>`:''}
+    <div class="acts">${ed?`<button class="btn" onclick="openForm('${c.id}')">${I.edit}Editar</button><button class="btn" onclick="sheetPartilha()">${I.share}Partilhar</button><button class="btn" onclick="sheetEstado()">Mais estados</button>`:`<span class="note" style="color:#B7D6D2">Caso partilhado consigo: pode ver, juntar documentos e notas, e registar controlos.</span>`}</div>
+  </div>
+  <main style="padding-bottom:40px">
+    <div class="card"><div class="nextbox">${I.flag}<div style="flex:1">
+      <div class="lbl">Próximo passo</div>
+      <div style="font-weight:600;margin-top:2px">${esc(nx||'Sem próximo passo definido')}</div>
+      ${nd?`<div style="margin-top:4px">${fmt(nd)} ${pertoPill(nd)}</div>`:''}
+    </div>${ed?`<button class="btn s sm" onclick="sheetProximo()">Mudar</button>`:''}</div></div>
+
+    <div class="sec">Documentos<span class="sp"></span>${DOCS.length}</div>
+    <div class="card">${secDocs(c)}</div>
+
+    <div class="sec">Plano de tratamento${pr!=null?` · ${pr}%`:''}<span class="sp"></span>${ed?`<button class="btn s sm" onclick="sheetEtapa()">+ Etapa</button>`:''}</div>
+    <div class="card">${et.length?et.map(e=>`<div class="etapa ${e.feita_em?'done':''}">
+        <button class="tick ${e.feita_em?'on':''}" ${ed?`onclick="toggleEtapa('${e.id}')"`:'disabled'}>${e.feita_em?I.check:''}</button>
+        <div class="b"><div class="t">${esc(e.titulo)}</div>
+          <div class="m">${e.feita_em?'Feito a '+fmt(e.feita_em):e.data_prevista?'Previsto: '+fmt(e.data_prevista)+' '+(c.estado==='tratamento'?pertoPill(e.data_prevista):''):'Sem data'}${e.notas?' · '+esc(e.notas):''}</div></div>
+        ${ed?`<button class="ed" onclick="sheetEtapa('${e.id}')">${I.edit}</button>`:''}</div>`).join('')
+      :`<div class="note" style="margin:0">Ainda sem etapas.</div>`}</div>
+
+    <div class="sec">Pagamento</div>
+    ${secPag(c,ed)}
+
+    <div class="sec">Controlo periódico em clínica</div>
+    ${secControlo(c,ed)}
+
+    <div class="sec">Diário e discussão<span class="sp"></span>${NOTAS.length}</div>
+    <div class="card">
+      <textarea id="novaNota" placeholder="Nota clínica, conversa com o doente, ou pergunta aos colegas…"></textarea>
+      <button class="btn p w" style="margin-top:8px" id="btnNota" onclick="addNota()">Juntar ao diário</button>
+    </div>
+    ${NOTAS.length?`<div class="card">${NOTAS.map(r=>`<div class="reg"><div class="av">${esc(ini(nomeMed(r.autor_id)))}</div><div class="b">
+        <div class="h"><b>${esc(nomeMed(r.autor_id))}</b> · ${fmtDT(r.criado_em)}</div><div class="x">${esc(r.texto)}</div>
+        ${r.autor_id===ME.user_id||ME.admin?`<button class="del" onclick="delNota('${r.id}')">Apagar</button>`:''}</div></div>`).join('')}</div>`:''}
+    <div class="note" style="text-align:center;margin-top:16px">Criado a ${fmt(c.criado_em)} · última alteração ${fmtDT(c.atualizado_em)}</div>
+  </main></div>`;
+}
+async function updCaso(v,msg){
+  const{data,error}=await sb.from('cas_casos').update(v).eq('id',CUR.id).select().single();
+  if(error){fail(error);return false;}
+  Object.assign(CUR,data);Object.assign(CASOS.find(c=>c.id===CUR.id)||{},data);
+  renderCaso();render();if(msg)toast(msg);return true;
+}
+async function tocar(){if(podeEditar(CUR))await updCaso({atualizado_em:new Date().toISOString()});}
+async function nota(t){const{data}=await sb.from('cas_notas').insert({caso_id:CUR.id,autor_id:ME.user_id,texto:t}).select().single();if(data)NOTAS.unshift(data);}
+
+// ---------- estado ----------
+window.setEstado=async function(k){
+  if(k===CUR.estado)return;
+  const v={estado:k};
+  if(k==='proposta'&&!CUR.proposta_em)v.proposta_em=HOJE();
+  if(k==='tratamento'&&!CUR.aceite_em){
+    if(!confirm('Marcar a proposta como aceite pelo doente hoje?'))return;
+    v.aceite_em=HOJE();
+  }
+  if(k==='concluido'&&!CUR.proximo_controlo){
+    const m=CUR.controlo_meses||CONTROLO_TIPO[CUR.tipo]||6;
+    v.controlo_meses=m;v.proximo_controlo=addMeses(HOJE(),m);v.controlo_marcado=null;v.controlo_aviso_em=null;
+  }
+  if(await updCaso(v,'Estado: '+ESTADOS[k].l)){
+    await nota('Estado mudado para «'+ESTADOS[k].l+'».'+(v.proximo_controlo?` Primeiro controlo previsto para ${fmt(v.proximo_controlo)}.`:''));renderCaso();
+    if(k==='tratamento'&&!DOCS.some(d=>d.categoria==='aceite'))setTimeout(()=>toast('Junte o aceite assinado em Documentos.'),2700);
+  }
+};
+window.sheetEstado=function(){
+  openSheet(`<h3>Estado do caso</h3>${Object.entries(ESTADOS).map(([k,v])=>`<button class="opt ${CUR.estado===k?'on':''}" onclick="closeSheet();setEstado('${k}')"><span class="pill ${v.c}">${v.l}</span><small>${v.d}</small></button>`).join('')}
+    ${ME.admin?`<div class="acts"><button class="btn d" onclick="delCaso()">Apagar caso definitivamente</button></div>`:''}`);
+};
+window.delCaso=async function(){
+  if(!confirm('Apagar este caso, com documentos, pagamentos e notas? Não é possível desfazer.'))return;
+  const paths=DOCS.map(f=>f.path);
+  if(paths.length){const{error}=await sb.storage.from(CONFIG.BUCKET).remove(paths);if(error)return fail(error,'Não foi possível apagar os ficheiros.');}
+  const{error}=await sb.from('cas_casos').delete().eq('id',CUR.id);
+  if(error)return fail(error);
+  CASOS=CASOS.filter(c=>c.id!==CUR.id);closeSheet();closeCaso();render();toast('Caso apagado.');
+};
+
+// ---------- folhas ----------
+function openSheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.remove('hidden');}
+window.closeSheet=function(){$('sheet').classList.add('hidden');$('sheetBody').innerHTML='';};
+
+// etapas
+window.toggleEtapa=async function(id){
+  const e=ETAPAS.find(x=>x.id===id);const v=e.feita_em?null:HOJE();
+  const{error}=await sb.from('cas_etapas').update({feita_em:v}).eq('id',id);
+  if(error)return fail(error);
+  e.feita_em=v;await tocar();
+  if(v){const n=proxEtapa(CUR.id);toast(n?'Feito. Próxima etapa: '+n.titulo:'Todas as etapas feitas. Pode marcar o caso como concluído.');}
+};
+window.sheetEtapa=function(id){
+  const e=id?ETAPAS.find(x=>x.id===id):{titulo:'',data_prevista:'',feita_em:'',notas:''};
+  openSheet(`<h3>${id?'Editar etapa':'Nova etapa'}</h3>
+    <label class="f">Etapa</label><input type="text" id="eTit" value="${esc(e.titulo)}" placeholder="Ex.: Cirurgia de implante 36">
+    <div class="row2"><div><label class="f">Data prevista</label><input type="date" id="eData" value="${esc(e.data_prevista||'')}"></div>
+    <div><label class="f">Feita em</label><input type="date" id="eFeita" value="${esc(e.feita_em||'')}"></div></div>
+    <label class="f">Notas</label><input type="text" id="eNotas" value="${esc(e.notas||'')}" placeholder="Opcional">
+    <div class="acts">${id?`<button class="btn d" onclick="delEtapa('${id}')">Apagar</button>`:''}<button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveEtapa(${id?`'${id}'`:''})">Gravar</button></div>`);
+};
+window.saveEtapa=async function(id){
+  const v={titulo:$('eTit').value.trim(),data_prevista:$('eData').value||null,feita_em:$('eFeita').value||null,notas:$('eNotas').value.trim()||null};
+  if(!v.titulo){toast('Escreva o nome da etapa.');return;}
+  let r;
+  if(id)r=await sb.from('cas_etapas').update(v).eq('id',id).select().single();
+  else{const et=etapasDe(CUR.id);v.caso_id=CUR.id;v.ordem=et.length?Math.max(...et.map(x=>x.ordem))+1:0;r=await sb.from('cas_etapas').insert(v).select().single();}
+  if(r.error)return fail(r.error);
+  if(id)Object.assign(ETAPAS.find(x=>x.id===id),r.data);else ETAPAS.push(r.data);
+  closeSheet();await tocar();
+};
+window.delEtapa=async function(id){
+  if(!confirm('Apagar esta etapa do plano?'))return;
+  const{error}=await sb.from('cas_etapas').delete().eq('id',id);
+  if(error)return fail(error);
+  ETAPAS=ETAPAS.filter(x=>x.id!==id);closeSheet();renderCaso();render();
+};
+window.sheetProximo=function(){
+  openSheet(`<h3>Próximo passo</h3><p class="note">Se deixar em branco, a app mostra a próxima etapa do plano por fazer.</p>
+    <label class="f">O que falta fazer</label><input type="text" id="pTxt" value="${esc(CUR.proximo_passo||'')}" placeholder="Ex.: Ligar ao doente para resposta à proposta">
+    <label class="f">Até quando</label><input type="date" id="pData" value="${esc(CUR.proxima_data||'')}">
+    <div class="acts"><button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveProximo()">Gravar</button></div>`);
+};
+window.saveProximo=async function(){if(await updCaso({proximo_passo:$('pTxt').value.trim()||null,proxima_data:$('pData').value||null}))closeSheet();};
+
+// partilha
+window.sheetPartilha=function(){
+  const ja=new Set(PARTILHAS.filter(p=>p.caso_id===CUR.id).map(p=>p.medico_id));
+  const outros=MEDICOS.filter(m=>m.ativo&&m.user_id!==CUR.medico_id&&!m.admin);
+  openSheet(`<h3>Partilhar caso</h3><p class="note">Os médicos escolhidos veem o caso, juntam documentos e notas, e registam controlos. Só o responsável altera o plano e os pagamentos. Os administradores veem sempre tudo.</p>
+    ${outros.length?outros.map(m=>`<div class="who"><div class="av" style="width:36px;height:36px;font-size:13px">${esc(ini(m.nome))}</div><div class="b">${esc(m.nome)}<div class="m">${esc(CLINICAS[m.clinica])}</div></div>
+      <button class="sw ${ja.has(m.user_id)?'on':''}" onclick="togPart('${m.user_id}',this)"></button></div>`).join(''):'<p class="note">Ainda não há outros médicos na app.</p>'}
+    <div class="acts"><button class="btn p" onclick="closeSheet()">Fechar</button></div>`);
+};
+window.togPart=async function(mid,el){
+  const on=el.classList.contains('on');el.disabled=true;
+  const r=on?await sb.from('cas_partilhas').delete().eq('caso_id',CUR.id).eq('medico_id',mid):await sb.from('cas_partilhas').insert({caso_id:CUR.id,medico_id:mid});
+  el.disabled=false;if(r.error)return fail(r.error);
+  if(on)PARTILHAS=PARTILHAS.filter(p=>!(p.caso_id===CUR.id&&p.medico_id===mid));else PARTILHAS.push({caso_id:CUR.id,medico_id:mid});
+  el.classList.toggle('on');renderCaso();render();
+};
+
+// ---------- pagamentos ----------
+window.sheetValores=function(){
+  openSheet(`<h3>Valor e aceite</h3>
+    <label class="f">Valor total do tratamento (€)</label><input type="number" step="0.01" min="0" id="vTot" value="${esc(CUR.valor_total??'')}" inputmode="decimal">
+    <div class="row2"><div><label class="f">Proposta apresentada</label><input type="date" id="vProp" value="${esc(CUR.proposta_em||'')}"></div>
+    <div><label class="f">Aceite pelo doente</label><input type="date" id="vAce" value="${esc(CUR.aceite_em||'')}"></div></div>
+    <p class="note">Junte a proposta, o plano de pagamento e o aceite assinado na secção Documentos.</p>
+    <div class="acts"><button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveValores()">Gravar</button></div>`);
+};
+window.saveValores=async function(){
+  const v={valor_total:$('vTot').value===''?null:Number($('vTot').value),proposta_em:$('vProp').value||null,aceite_em:$('vAce').value||null};
+  if(v.aceite_em&&['estudo','proposta'].includes(CUR.estado)&&confirm('O doente aceitou. Passar o caso para «Em tratamento»?'))v.estado='tratamento';
+  if(await updCaso(v,'Gravado.'))closeSheet();
+};
+window.sheetGerar=function(){
+  const tot=CUR.valor_total||'';
+  openSheet(`<h3>Gerar prestações</h3><p class="note">Cria as prestações do plano de pagamento. ${pagsDe(CUR.id).some(p=>!p.pago_em)?'<b>As prestações por pagar que já existem são substituídas</b>; as pagas mantêm-se.':''}</p>
+    <label class="f">Valor total do tratamento (€)</label><input type="number" step="0.01" min="0" id="gTot" value="${esc(tot)}" inputmode="decimal">
+    ${(()=>{const jp=pagsDe(CUR.id).filter(p=>p.pago_em).reduce((s,p)=>s+Number(p.valor),0);return jp?`<p class="note">Já pago: ${eur(jp)} — é descontado antes de dividir.</p>`:'';})()}
+    <div class="row2"><div><label class="f">Entrada (€)</label><input type="number" step="0.01" min="0" id="gEnt" value="" placeholder="0" inputmode="decimal"></div>
+    <div><label class="f">Nº de prestações</label><input type="number" min="1" max="60" id="gN" value="6" inputmode="numeric"></div></div>
+    <div class="row2"><div><label class="f">Data da entrada / 1ª</label><input type="date" id="gIni" value="${HOJE()}"></div>
+    <div><label class="f">Intervalo</label><select id="gInt"><option value="1">Mensal</option><option value="2">Bimestral</option><option value="3">Trimestral</option></select></div></div>
+    <div class="acts"><button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="gerarPrest()">Gerar</button></div>`);
+};
+window.gerarPrest=async function(){
+  const pagas=pagsDe(CUR.id).filter(p=>p.pago_em);
+  const jaPago=pagas.reduce((s,p)=>s+Number(p.valor),0);
+  const tot=Number($('gTot').value)-jaPago,ent=Number($('gEnt').value)||0,n=parseInt($('gN').value),ini=$('gIni').value,int=parseInt($('gInt').value);
+  if(!(tot>0)||!(n>=1)||!ini){toast('Preencha o valor, o nº de prestações e a data.');return;}
+  if(ent>=tot){toast('A entrada é maior do que o valor em falta.');return;}
+  const linhas=[];let ord=pagas.length;
+  if(ent>0)linhas.push({descricao:'Entrada',valor:ent,vencimento:ini});
+  const resto=Math.round((tot-ent)*100),base=Math.floor(resto/n),sobra=resto-base*n;
+  for(let i=0;i<n;i++){
+    linhas.push({descricao:`Prestação ${i+1}/${n}`,valor:(base+(i<sobra?1:0))/100,vencimento:addMeses(ini,(ent>0?i+1:i)*int)});
+  }
+  const del=await sb.from('cas_pagamentos').delete().eq('caso_id',CUR.id).is('pago_em',null);
+  if(del.error)return fail(del.error);
+  const{data,error}=await sb.from('cas_pagamentos').insert(linhas.map(l=>({...l,caso_id:CUR.id,ordem:ord++}))).select();
+  if(error)return fail(error);
+  PAGS=PAGS.filter(p=>p.caso_id!==CUR.id||p.pago_em).concat(data);
+  if(CUR.valor_total==null)await updCaso({valor_total:Number($('gTot').value)});
+  closeSheet();await tocar();toast(`${data.length} prestações criadas.`);
+};
+window.togPago=async function(id){
+  const p=PAGS.find(x=>x.id===id);const v=p.pago_em?null:HOJE();
+  if(!v&&!confirm('Desmarcar esta prestação como paga?'))return;
+  const{error}=await sb.from('cas_pagamentos').update({pago_em:v}).eq('id',id);
+  if(error)return fail(error);
+  p.pago_em=v;await tocar();if(v)toast(`${eur(p.valor)} marcado como pago.`);
+};
+window.sheetPrest=function(id){
+  const p=id?PAGS.find(x=>x.id===id):{descricao:'',valor:'',vencimento:HOJE(),pago_em:''};
+  openSheet(`<h3>${id?'Editar prestação':'Nova prestação'}</h3>
+    <label class="f">Descrição</label><input type="text" id="sDesc" value="${esc(p.descricao)}" placeholder="Ex.: Prestação 3/6">
+    <div class="row2"><div><label class="f">Valor (€)</label><input type="number" step="0.01" id="sVal" value="${esc(p.valor)}" inputmode="decimal"></div>
+    <div><label class="f">Vencimento</label><input type="date" id="sVenc" value="${esc(p.vencimento)}"></div></div>
+    <label class="f">Pago em</label><input type="date" id="sPago" value="${esc(p.pago_em||'')}">
+    <div class="acts">${id?`<button class="btn d" onclick="delPrest('${id}')">Apagar</button>`:''}<button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="savePrest(${id?`'${id}'`:''})">Gravar</button></div>`);
+};
+window.savePrest=async function(id){
+  const v={descricao:$('sDesc').value.trim(),valor:Number($('sVal').value),vencimento:$('sVenc').value,pago_em:$('sPago').value||null};
+  if(!v.descricao||!(v.valor>0)||!v.vencimento){toast('Preencha descrição, valor e vencimento.');return;}
+  if(id){const o=PAGS.find(x=>x.id===id);if(o.vencimento!==v.vencimento)v.aviso_enviado_em=null;}
+  let r;
+  if(id)r=await sb.from('cas_pagamentos').update(v).eq('id',id).select().single();
+  else r=await sb.from('cas_pagamentos').insert({...v,caso_id:CUR.id,ordem:pagsDe(CUR.id).length}).select().single();
+  if(r.error)return fail(r.error);
+  if(id)Object.assign(PAGS.find(x=>x.id===id),r.data);else PAGS.push(r.data);
+  closeSheet();await tocar();
+};
+window.delPrest=async function(id){
+  if(!confirm('Apagar esta prestação?'))return;
+  const{error}=await sb.from('cas_pagamentos').delete().eq('id',id);
+  if(error)return fail(error);
+  PAGS=PAGS.filter(x=>x.id!==id);closeSheet();renderCaso();render();
+};
+
+// ---------- controlo periódico ----------
+window.sheetControlo=function(){
+  const m=CUR.controlo_meses||CONTROLO_TIPO[CUR.tipo]||6;
+  openSheet(`<h3>Controlo periódico</h3><p class="note">Se a consulta não for marcada a tempo, a app avisa ${CONFIG.AVISO_CTL_DIAS} dias antes — aqui e por email para si e para a receção da clínica.</p>
+    <label class="f">De quantos em quantos meses</label>
+    <div class="chips">${[3,4,6,12].map(x=>`<button class="chip ${m===x?'on':''}" onclick="$('cMes').value=${x};this.parentNode.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===this))">${x} meses</button>`).join('')}</div>
+    <input type="number" id="cMes" min="1" max="60" value="${m}" inputmode="numeric">
+    <label class="f">Próximo controlo</label><input type="date" id="cProx" value="${esc(CUR.proximo_controlo||addMeses(HOJE(),m))}">
+    <div class="acts">${CUR.controlo_meses?`<button class="btn d" onclick="semControlo()">Tirar controlo</button>`:''}<button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveControlo()">Gravar</button></div>`);
+};
+window.saveControlo=async function(){
+  const m=parseInt($('cMes').value),d=$('cProx').value;
+  if(!(m>=1)||!d){toast('Indique os meses e a data.');return;}
+  const v={controlo_meses:m,proximo_controlo:d};
+  if(d!==CUR.proximo_controlo)v.controlo_aviso_em=null;
+  if(await updCaso(v,'Controlo gravado.'))closeSheet();
+};
+window.semControlo=async function(){if(await updCaso({controlo_meses:null,proximo_controlo:null,controlo_marcado:null,controlo_aviso_em:null},'Controlo retirado.'))closeSheet();};
+window.sheetMarcado=function(){
+  openSheet(`<h3>Consulta de controlo marcada</h3><p class="note">Indique a data marcada no SMD. Enquanto estiver marcada, não há avisos.</p>
+    <label class="f">Marcada para</label><input type="date" id="mData" value="${esc(CUR.controlo_marcado||CUR.proximo_controlo||'')}">
+    <div class="acts">${CUR.controlo_marcado?`<button class="btn d" onclick="saveMarcado(true)">Desmarcar</button>`:''}<button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveMarcado()">Gravar</button></div>`);
+};
+window.saveMarcado=async function(limpar){
+  const d=limpar?null:$('mData').value;if(!limpar&&!d){toast('Escolha a data.');return;}
+  const{error}=await sb.rpc('cas_marcar_controlo',{p_caso:CUR.id,p_data:d});
+  if(error)return fail(error);
+  CUR.controlo_marcado=d;Object.assign(CASOS.find(c=>c.id===CUR.id)||{},{controlo_marcado:d});closeSheet();renderCaso();render();toast(d?'Marcação registada.':'Marcação retirada.');
+};
+window.controloFeito=function(){
+  const m=CUR.controlo_meses||CONTROLO_TIPO[CUR.tipo]||6;
+  openSheet(`<h3>Controlo feito</h3>
+    <div class="row2"><div><label class="f">Feito a</label><input type="date" id="fcData" value="${esc(CUR.controlo_marcado&&dias(CUR.controlo_marcado)<=0?CUR.controlo_marcado:HOJE())}" onchange="$('fcProx').value=addMesesG(this.value,${m})"></div>
+    <div><label class="f">Próximo controlo</label><input type="date" id="fcProx" value="${addMeses(HOJE(),m)}"></div></div>
+    <label class="f">Nota (opcional)</label><textarea id="fcNota" placeholder="Ex.: Tecidos estáveis, sem perda óssea. Higiene a reforçar."></textarea>
+    <div class="acts"><button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" onclick="saveFeito()">Gravar</button></div>`);
+};
+window.addMesesG=addMeses;
+window.saveFeito=async function(){
+  const f=$('fcData').value,p=$('fcProx').value,t=$('fcNota').value.trim();
+  if(!f||!p){toast('Indique as datas.');return;}
+  const meses=CUR.controlo_meses||CONTROLO_TIPO[CUR.tipo]||6;
+  const{error}=await sb.rpc('cas_controlo_feito',{p_caso:CUR.id,p_proximo:p,p_meses:meses});
+  if(error)return fail(error);
+  const v={proximo_controlo:p,controlo_marcado:null,controlo_aviso_em:null,controlo_meses:meses};
+  Object.assign(CUR,v);Object.assign(CASOS.find(c=>c.id===CUR.id)||{},v);
+  await nota(`Controlo feito a ${fmt(f)}.${t?' '+t:''} Próximo: ${fmt(p)}.`);
+  closeSheet();renderCaso();render();toast('Controlo registado. Próximo a '+fmt(p)+'.');
+};
+
+// ---------- notas ----------
+window.addNota=async function(){
+  const t=$('novaNota').value.trim();if(!t)return;
+  const b=$('btnNota');b.disabled=true;
+  const{data,error}=await sb.from('cas_notas').insert({caso_id:CUR.id,autor_id:ME.user_id,texto:t}).select().single();
+  b.disabled=false;if(error)return fail(error);
+  NOTAS.unshift(data);await tocar();renderCaso();
+};
+window.delNota=async function(id){
+  if(!confirm('Apagar esta nota?'))return;
+  const{error}=await sb.from('cas_notas').delete().eq('id',id);
+  if(error)return fail(error);
+  NOTAS=NOTAS.filter(r=>r.id!==id);renderCaso();
+};
+
+// ---------- documentos ----------
+window.sheetDoc=function(cat){
+  UP_CAT=cat;const v=DOCCAT[cat];
+  const acc=cat==='foto'||cat==='rx'?'image/*,application/pdf,.dcm':'';
+  $('fileIn').setAttribute('accept',acc);
+  openSheet(`<h3>${v.l}</h3><p class="note">${v.d?v.d+'. ':''}Os ficheiros ficam guardados em privado; só quem tem acesso ao caso os vê. Até 50 MB por ficheiro.${cat==='apresentacao'?' No telemóvel, um ficheiro Keynote/PowerPoint abre na app respetiva; um PDF exportado abre em qualquer lado.':''}</p>
+    <label class="f">Descrição (opcional)</label><input type="text" id="dLeg" placeholder="${cat==='apresentacao'?'Ex.: Apresentação do plano — versão final':'Opcional'}">
+    <div class="acts"><button class="btn g" onclick="closeSheet()">Cancelar</button><button class="btn p" id="btnDoc" onclick="document.getElementById('fileIn').click()">Escolher ficheiros</button></div>`);
+};
+async function reduzir(file){
+  if(!/^image\/(jpeg|png|heic|heif|webp)$/i.test(file.type)||file.size<600000)return{blob:file,mime:file.type,nome:file.name};
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null);
+  if(!bmp)return{blob:file,mime:file.type,nome:file.name};
+  const s=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',.86));
+  return blob?{blob,mime:'image/jpeg',nome:file.name.replace(/\.[^.]+$/,'')+'.jpg'}:{blob:file,mime:file.type,nome:file.name};
+}
+function nomeSeguro(n){return n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-80)||'ficheiro';}
+$('fileIn').addEventListener('change',async ev=>{
+  const files=[...ev.target.files];ev.target.value='';if(!files.length||!CUR)return;
+  const leg=(($('dLeg')||{}).value||'').trim()||null,cat=UP_CAT,b=$('btnDoc');
+  if(b){b.disabled=true;b.innerHTML='<span class="spin"></span> A enviar…';}
+  let ok=0;const erros=[];
+  for(const f of files){
+    try{
+      if(f.size>52428800)throw new Error(f.name+' tem mais de 50 MB');
+      const r=await reduzir(f);
+      const path=`${CUR.id}/${crypto.randomUUID().slice(0,8)}-${nomeSeguro(r.nome)}`;
+      const up=await sb.storage.from(CONFIG.BUCKET).upload(path,r.blob,{contentType:r.mime||'application/octet-stream'});
+      if(up.error)throw up.error;
+      const{data,error}=await sb.from('cas_documentos').insert({caso_id:CUR.id,autor_id:ME.user_id,categoria:cat,nome:r.nome,path,mime:r.mime||null,tamanho:r.blob.size,legenda:files.length===1?leg:(leg?leg+' — '+f.name:null)}).select().single();
+      if(error){await sb.storage.from(CONFIG.BUCKET).remove([path]);throw error;}
+      DOCS.unshift(data);ok++;
+    }catch(e){console.error(e);erros.push(e.message||String(e));}
+  }
+  closeSheet();
+  toast(ok===files.length?(ok===1?'Ficheiro guardado.':`${ok} ficheiros guardados.`):`Guardados ${ok} de ${files.length}. ${erros[0]||''}`);
+  if(ok)await tocar();
+  await loadDetalhe();
+});
+window.abrirDoc=async function(id){
+  const d=DOCS.find(x=>x.id===id);if(!d)return;
+  const preview=/pdf|image|text/.test(d.mime||'');
+  const w=window.open('','_blank'); // abrir já (o iPhone bloqueia janelas abertas depois de esperar)
+  const{data,error}=await sb.storage.from(CONFIG.BUCKET).createSignedUrl(d.path,600,preview?undefined:{download:d.nome});
+  if(error||!data){if(w)w.close();return fail(error,'Não foi possível abrir o ficheiro.');}
+  if(w)w.location.href=data.signedUrl;else location.href=data.signedUrl;
+};
+window.openLB=function(id){
+  const d=DOCS.find(x=>x.id===id);LB.list=DOCS.filter(x=>isImg(x)&&x.categoria===d.categoria);LB.i=LB.list.indexOf(d);
+  $('lightbox').classList.remove('hidden');showLB();
+};
+function showLB(){
+  const f=LB.list[LB.i];if(!f){closeLB();return;}
+  $('lbImg').src=URLS[f.path]||'';
+  $('lbInfo').textContent=`${DOCCAT[f.categoria].l} · ${fmt(f.criado_em)} · ${nomeMed(f.autor_id)} (${LB.i+1}/${LB.list.length})`;
+  $('lbCap').textContent=f.legenda||'';
+  $('lbDel').classList.toggle('hidden',!(f.autor_id===ME.user_id||ME.admin));
+}
+window.stepLB=function(d){LB.i=(LB.i+d+LB.list.length)%LB.list.length;showLB();};
+window.closeLB=function(){$('lightbox').classList.add('hidden');$('lbImg').src='';};
+async function apagarDoc(d){
+  const{error}=await sb.from('cas_documentos').delete().eq('id',d.id);
+  if(error){fail(error);return false;}
+  await sb.storage.from(CONFIG.BUCKET).remove([d.path]);
+  DOCS=DOCS.filter(x=>x.id!==d.id);return true;
+}
+window.delDocLB=async function(){const f=LB.list[LB.i];if(!f||!confirm('Apagar esta imagem?'))return;if(await apagarDoc(f)){closeLB();renderCaso();}};
+(function(){let x0=null;const el=document.querySelector('#lightbox .lbimg');
+  el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)stepLB(dx<0?1:-1);x0=null;});
+  document.addEventListener('keydown',e=>{if($('lightbox').classList.contains('hidden'))return;if(e.key==='ArrowRight')stepLB(1);if(e.key==='ArrowLeft')stepLB(-1);});
+})();
+// apagar documento (não imagem): toque longo / botão direito na linha
+document.addEventListener('contextmenu',async e=>{
+  const row=e.target.closest('.file');if(!row||!CUR)return;e.preventDefault();
+  const id=(row.getAttribute('onclick')||'').match(/'([^']+)'/)?.[1];const d=DOCS.find(x=>x.id===id);if(!d)return;
+  if(!(d.autor_id===ME.user_id||ME.admin)){toast('Só quem juntou o ficheiro o pode apagar.');return;}
+  if(confirm(`Apagar «${d.legenda||d.nome}»?`)&&await apagarDoc(d)){renderCaso();toast('Ficheiro apagado.');}
+});
+
+// ---------- formulário de caso ----------
+let FORM_ETAPAS=[];
+window.openForm=function(id){
+  const c=id?CASOS.find(x=>x.id===id):{processo:'',nome:'',clinica:ME.clinica==='povoa'?'povoa':'paredes',medico_id:ME.user_id,tipo:'',titulo:'',descricao:'',valor_total:''};
+  FORM_ETAPAS=[];
+  const meds=MEDICOS.filter(m=>m.ativo||m.user_id===c.medico_id);
+  $('scrForm').innerHTML=`<div class="wrap">
+  <div class="shead"><button class="iconbtn" onclick="closeForm()">${I.back}</button><h2>${id?'Editar caso':'Novo caso'}</h2></div>
+  <main style="padding-bottom:40px">
+    <div class="card">
+      <div class="row2">
+        <div><label class="f">ID do doente (SMD) *</label><input type="text" id="fProc" value="${esc(c.processo)}" inputmode="numeric" placeholder="Ex.: 12345"></div>
+        <div><label class="f">Clínica *</label><select id="fCli"><option value="paredes" ${c.clinica==='paredes'?'selected':''}>Paredes</option><option value="povoa" ${c.clinica==='povoa'?'selected':''}>Póvoa de Lanhoso</option></select></div>
+      </div>
+      <label class="f">Nome do doente</label><input type="text" id="fNome" value="${esc(c.nome||'')}" placeholder="Opcional" autocomplete="off">
+      <label class="f">Área *</label>
+      <select id="fTipo" onchange="tplTipo(${id?'true':'false'})"><option value="">Escolher…</option>${TIPOS.map(t=>`<option ${c.tipo===t?'selected':''}>${t}</option>`).join('')}</select>
+      <label class="f">Tratamento *</label><input type="text" id="fTit" value="${esc(c.titulo)}" placeholder="Ex.: Implante 36 + coroa">
+      <label class="f">Diagnóstico / notas do estudo</label><textarea id="fDesc" placeholder="Situação inicial, diagnóstico, objetivos…">${esc(c.descricao||'')}</textarea>
+      ${id?'':`<label class="f">Valor do tratamento (€)</label><input type="number" step="0.01" min="0" id="fVal" placeholder="Pode ficar para depois" inputmode="decimal">`}
+      ${ME.admin?`<label class="f">Médico responsável</label><select id="fMed">${meds.map(m=>`<option value="${m.user_id}" ${c.medico_id===m.user_id?'selected':''}>${esc(m.nome)}</option>`).join('')}</select>`:''}
+    </div>
+    ${id?'':`<div class="sec">Plano de tratamento</div>
+    <div class="card"><p class="note" style="margin-top:0">Ao escolher a área, a app sugere um plano-tipo. Pode mudar tudo — e acrescentar etapas depois.</p>
+      <label class="f">Data de início</label><input type="date" id="fInicio" value="${HOJE()}" onchange="tplDatas()">
+      <div id="fEtapas" style="margin-top:8px"></div>
+      <button class="btn s sm" style="margin-top:6px" onclick="addTplEtapa()">+ Etapa</button>
+    </div>`}
+    <button class="btn p w" style="margin-top:14px;height:50px" id="btnSaveCaso" onclick="saveCaso(${id?`'${id}'`:''})">${id?'Gravar alterações':'Criar caso'}</button>
+    <p class="note" style="text-align:center">Depois de criar, junte o estudo inicial, a proposta e a apresentação em Documentos.</p>
+  </main></div>`;
+  $('scrForm').classList.remove('hidden');$('scrForm').scrollTop=0;document.body.style.overflow='hidden';
+  if(!id)renderTpl();
+};
+window.closeForm=function(){$('scrForm').classList.add('hidden');$('scrForm').innerHTML='';if(!CUR)document.body.style.overflow='';};
+window.tplTipo=function(editar){
+  if(editar)return;const t=$('fTipo').value;if(!t)return;
+  FORM_ETAPAS=PLANOS[t].map(([titulo,d])=>({titulo,d,data:''}));tplDatas();
+};
+window.tplDatas=function(){
+  syncTpl();const ini=$('fInicio').value;
+  if(ini){let d=ini;FORM_ETAPAS.forEach(e=>{if(e.d!=null){d=addDias(d,e.d);e.data=d;}});}
+  renderTpl();
+};
+function syncTpl(){document.querySelectorAll('#fEtapas .tpl').forEach((r,i)=>{if(FORM_ETAPAS[i]){FORM_ETAPAS[i].titulo=r.querySelector('.tt').value;FORM_ETAPAS[i].data=r.querySelector('.td').value;}});}
+function renderTpl(){
+  const el=$('fEtapas');if(!el)return;
+  el.innerHTML=FORM_ETAPAS.map((e,i)=>`<div class="tpl"><input type="text" class="tt" value="${esc(e.titulo)}" style="flex:1.5"><input type="date" class="td" value="${esc(e.data||'')}" style="flex:1;width:auto"><button onclick="rmTpl(${i})" title="Tirar">×</button></div>`).join('')||'<p class="note">Escolha a área para ver um plano-tipo.</p>';
+}
+window.addTplEtapa=function(){syncTpl();FORM_ETAPAS.push({titulo:'',d:null,data:''});renderTpl();const r=document.querySelectorAll('#fEtapas .tt');r[r.length-1].focus();};
+window.rmTpl=function(i){syncTpl();FORM_ETAPAS.splice(i,1);renderTpl();};
+window.saveCaso=async function(id){
+  const v={processo:$('fProc').value.trim(),nome:$('fNome').value.trim()||null,clinica:$('fCli').value,tipo:$('fTipo').value,titulo:$('fTit').value.trim(),descricao:$('fDesc').value.trim()||null};
+  if($('fMed'))v.medico_id=$('fMed').value;
+  if(!v.processo||!v.tipo||!v.titulo){toast('Preencha o ID do SMD, a área e o tratamento.');return;}
+  if(!id){
+    if($('fVal')&&$('fVal').value!=='')v.valor_total=Number($('fVal').value);
+    const dup=CASOS.find(c=>c.processo===v.processo&&aberto(c));
+    if(dup&&!confirm(`O doente ${v.processo} já tem um caso em aberto («${dup.titulo}»). Criar outro na mesma?`))return;
+  }
+  const b=$('btnSaveCaso');b.disabled=true;
+  if(id){
+    const{data,error}=await sb.from('cas_casos').update(v).eq('id',id).select().single();
+    b.disabled=false;if(error)return fail(error);
+    Object.assign(CASOS.find(c=>c.id===id),data);if(CUR&&CUR.id===id)Object.assign(CUR,data);
+    closeForm();render();if(CUR)renderCaso();toast('Caso atualizado.');
+  }else{
+    if(!v.medico_id)v.medico_id=ME.user_id;
+    v.estado='estudo';
+    syncTpl();
+    const{data,error}=await sb.from('cas_casos').insert(v).select().single();
+    if(error){b.disabled=false;return fail(error);}
+    const et=FORM_ETAPAS.filter(e=>e.titulo.trim()).map((e,i)=>({caso_id:data.id,ordem:i,titulo:e.titulo.trim(),data_prevista:e.data||null}));
+    if(et.length){const r=await sb.from('cas_etapas').insert(et).select();if(r.error)fail(r.error,'O caso foi criado, mas as etapas não. Junte-as no caso.');else ETAPAS.push(...r.data);}
+    CASOS.unshift(data);b.disabled=false;closeForm();render();openCaso(data.id);toast('Caso criado.');
+  }
+};
+
+// ---------- definições (admin) ----------
+function renderEquipa(){
+  const nCasos=id=>CASOS.filter(c=>c.medico_id===id&&aberto(c)).length;
+  const cfg=CFG||{};
+  $('listaEquipa').innerHTML=`<div class="sec">Lembretes por email</div>
+  <div class="card">
+    <p class="note" style="margin-top:0">Todas as manhãs a app envia os pagamentos a vencer e os controlos por marcar. O seu email recebe tudo; cada clínica recebe só os seus casos. Pode pôr vários emails separados por vírgula.</p>
+    <label class="f">O meu email (recebe tudo)</label><input type="email" id="cfAdm" value="${esc(cfg.email_admin||'')}">
+    <label class="f">Receção de Paredes</label><input type="text" id="cfPar" value="${esc(cfg.email_paredes||'')}" placeholder="ex.: paredes@…">
+    <label class="f">Receção da Póvoa de Lanhoso</label><input type="text" id="cfPov" value="${esc(cfg.email_povoa||'')}" placeholder="ex.: povoa@…">
+    <div class="row2"><div><label class="f">Avisar pagamentos (dias antes)</label><input type="number" min="0" max="60" id="cfDP" value="${esc(cfg.dias_aviso_pagamento??7)}"></div>
+    <div><label class="f">Avisar controlos (dias antes)</label><input type="number" min="0" max="120" id="cfDC" value="${esc(cfg.dias_aviso_controlo??21)}"></div></div>
+    <button class="btn p w" style="margin-top:12px" onclick="saveCfg()">Gravar lembretes</button>
+  </div>
+  <div class="sec">Médicos com acesso<span class="sp"></span>${MEDICOS.filter(m=>m.ativo).length}</div>
+  <div class="card">${MEDICOS.map(m=>`<div class="who"><div class="av" style="width:38px;height:38px;font-size:13px;${m.ativo?'':'opacity:.45'}">${esc(ini(m.nome))}</div>
+    <div class="b">${esc(m.nome)}${m.admin?' <span class="pill">admin</span>':''}<div class="m">${esc(CLINICAS[m.clinica])} · ${nCasos(m.user_id)} casos em aberto${m.ativo?'':' · sem acesso'}</div></div>
+    ${m.user_id===ME.user_id?'':`<button class="sw ${m.ativo?'on':''}" title="Acesso" onclick="togAtivo('${m.user_id}')"></button>`}</div>`).join('')}</div>
+  <p class="note">O interruptor tira ou devolve o acesso (os casos ficam guardados).</p>
+  <div class="sec">Dar acesso a um médico</div>
+  <div class="card">
+    <p class="note" style="margin-top:0">1) No painel do Supabase, em Authentication → Users, crie a conta (email + palavra-passe). 2) Depois junte-a aqui.</p>
+    <label class="f">Email da conta</label><input type="email" id="nmEmail">
+    <label class="f">Nome a mostrar</label><input type="text" id="nmNome" placeholder="Ex.: Dra. Ana Costa">
+    <label class="f">Clínica</label><select id="nmCli"><option value="paredes">Paredes</option><option value="povoa">Póvoa de Lanhoso</option><option value="ambas">Ambas</option></select>
+    <button class="btn p w" style="margin-top:12px" onclick="addMedico()">Dar acesso</button>
+  </div>`;
+}
+window.saveCfg=async function(){
+  const v={email_admin:$('cfAdm').value.trim()||null,email_paredes:$('cfPar').value.trim()||null,email_povoa:$('cfPov').value.trim()||null,
+    dias_aviso_pagamento:parseInt($('cfDP').value)||0,dias_aviso_controlo:parseInt($('cfDC').value)||0,atualizado_em:new Date().toISOString()};
+  const{data,error}=await sb.from('cas_config').update(v).eq('id',1).select().single();
+  if(error)return fail(error);
+  CFG=data;CONFIG.AVISO_PAG_DIAS=data.dias_aviso_pagamento;CONFIG.AVISO_CTL_DIAS=data.dias_aviso_controlo;render();toast('Lembretes gravados.');
+};
+window.togAtivo=async function(uid){
+  const m=MEDICOS.find(x=>x.user_id===uid);
+  const{error}=await sb.from('cas_medicos').update({ativo:!m.ativo}).eq('user_id',uid);
+  if(error)return fail(error);
+  m.ativo=!m.ativo;renderEquipa();toast(m.ativo?'Acesso devolvido.':'Acesso retirado.');
+};
+window.addMedico=async function(){
+  const e=$('nmEmail').value.trim(),n=$('nmNome').value.trim(),c=$('nmCli').value;
+  if(!e||!n){toast('Preencha o email e o nome.');return;}
+  const{data,error}=await sb.rpc('cas_adicionar_medico',{p_email:e,p_nome:n,p_clinica:c});
+  if(error)return fail(error,error.message);
+  if(data!=='ok'){toast(data);return;}
+  toast(n+' já tem acesso.');await loadAll();
+};
+</script>
+</body>
+</html>
